@@ -1,0 +1,22 @@
+<group name="windows,windows_security,authentication_failed,">
+
+  <rule id="100110" level="8">
+    <if_sid>60104</if_sid>
+    <field name="win.system.eventID">^4771$</field>
+    <field name="win.eventdata.status">^0x18$</field>
+    <description>Kerberos pre-authentication failed (wrong password) for $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+  <rule id="100111" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>100110</if_matched_sid>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>Possible brute force: 5 failed Kerberos logons in 2 minutes for $(win.eventdata.targetUserName)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+</group>
